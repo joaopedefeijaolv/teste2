@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Pintinho Runner 🐥</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #87ceeb;
+  font-family: Arial, sans-serif;
+}
+
+canvas {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+<canvas id="game"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = 300;
+}
+resize();
+window.addEventListener("resize", resize);
+
+// ESTADOS
+let started = false;
+let gameOver = false;
+let score = 0;
+let frame = 0;
+
+// CONFIG
+let gravity = 0.7;
+let speed = 6;
+
+// PINTINHO
+const chick = {
+  x: 60,
+  y: 220,
+  size: 40,
+  vy: 0,
+  jump() {
+    if (this.y >= 220) this.vy = -13;
+  },
+  update() {
+    this.vy += gravity;
+    this.y += this.vy;
+    if (this.y > 220) {
+      this.y = 220;
